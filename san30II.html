@@ -65,6 +65,10 @@
   .ex-name{font-size:15px; font-weight:600;}
   .ex-name.struck{text-decoration:line-through; color:var(--chalk-dim);}
   .ex-meta{font-size:12.5px; color:var(--chalk-dim); margin-top:1px;}
+  .set-checks{display:flex; gap:6px; flex-shrink:0;}
+  .set-check{width:20px; height:20px; border-radius:6px; border:2px solid var(--chalk-dim); flex-shrink:0; display:flex; align-items:center; justify-content:center; transition:all .15s ease;}
+  .set-check.on{background:var(--brass); border-color:var(--brass);}
+  .set-check.on:after{content:"✓"; color:#161513; font-weight:800; font-size:11px;}
   .warmup{font-size:12px; color:var(--brass); font-weight:600; margin-bottom:6px; text-transform:uppercase; letter-spacing:0.08em;}
 
   .week-grid{display:grid; grid-template-columns:repeat(7,1fr); gap:6px; margin-bottom:8px;}
@@ -317,10 +321,33 @@ function toggleEx(dayKey, i){
   store[k] = !store[k];
   saveStore();
 }
+function parseSets(m){
+  if(!m) return 1;
+  let match = m.match(/^(\d+)\s*[x×]/);
+  if(match) return parseInt(match[1], 10);
+  match = m.match(/(\d+)\s*sets/i);
+  if(match) return parseInt(match[1], 10);
+  return 1;
+}
+function setState(dayKey, i, s){
+  const k = dateStamp() + ":" + dayKey + ":" + i + ":s" + s;
+  return !!store[k];
+}
+function toggleSet(dayKey, i, s){
+  const k = dateStamp() + ":" + dayKey + ":" + i + ":s" + s;
+  store[k] = !store[k];
+  saveStore();
+}
+function exFullyDone(dayKey, i, totalSets){
+  for(let s=0; s<totalSets; s++){
+    if(!setState(dayKey, i, s)) return false;
+  }
+  return true;
+}
 function dayCompletion(dayKey){
   const day = DAYS.find(d=>d.key===dayKey);
   if(!day.exercises.length) return false;
-  return day.exercises.every((_,i)=>exState(dayKey,i));
+  return day.exercises.every((ex,i)=>exFullyDone(dayKey, i, parseSets(ex.m)));
 }
 
 function renderPlates(){
@@ -370,19 +397,30 @@ function renderExList(containerId, day, dayKey){
   day.exercises.forEach((ex,i)=>{
     const row = document.createElement('div');
     row.className = 'ex-row';
-    const on = exState(dayKey, i);
-    row.innerHTML = `
-      <div class="check ${on?'on':''}"></div>
-      <div class="ex-info">
-        <div class="ex-name ${on?'struck':''}">${ex.n}</div>
-        ${ex.m ? `<div class="ex-meta">${ex.m}</div>` : ''}
-      </div>`;
-    row.addEventListener('click', ()=>{
-      toggleEx(dayKey, i);
-      renderToday();
-      renderWeek();
-      renderPlates();
-    });
+    const totalSets = parseSets(ex.m);
+    const fullyDone = exFullyDone(dayKey, i, totalSets);
+    const checksWrap = document.createElement('div');
+    checksWrap.className = 'set-checks';
+    for(let s=0; s<totalSets; s++){
+      const on = setState(dayKey, i, s);
+      const box = document.createElement('div');
+      box.className = 'set-check' + (on ? ' on' : '');
+      box.addEventListener('click', (e)=>{
+        e.stopPropagation();
+        toggleSet(dayKey, i, s);
+        renderToday();
+        renderWeek();
+        renderPlates();
+      });
+      checksWrap.appendChild(box);
+    }
+    const info = document.createElement('div');
+    info.className = 'ex-info';
+    info.innerHTML = `
+      <div class="ex-name ${fullyDone?'struck':''}">${ex.n}</div>
+      ${ex.m ? `<div class="ex-meta">${ex.m}</div>` : ''}`;
+    row.appendChild(checksWrap);
+    row.appendChild(info);
     card.appendChild(row);
   });
   c.appendChild(card);
