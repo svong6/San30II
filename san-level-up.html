@@ -161,6 +161,7 @@
   .tag-main{background:var(--day);color:var(--navy);border:2px solid rgba(255,255,255,.55)}
   .tag-fin{background:var(--navy);color:var(--sun);border:2px solid var(--sun)}
   .tag-opt{background:transparent;color:var(--muted);border:2px dashed var(--line)}
+  .tag-bw{background:#fff;color:var(--navy);border:2px solid var(--day)}
   .sets{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;padding-left:40px}
   .set-btn{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--navy);color:var(--faint);font-family:"Anton",sans-serif;font-weight:400;font-size:18px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .2s,border-color .2s,color .2s,box-shadow .2s}
   .set-btn:active{transform:scale(.9)}
@@ -475,22 +476,24 @@
         {name:"Walk", spec:'30 min', wt:"easy pace, outside if you can", sets:1, note:"Podcast, music, fresh air. Just move."},
         {name:"Stretch", spec:'10 min', wt:"hips, hamstrings, chest, back", sets:1, note:"Nothing intense — just open everything up."}
       ]},
-    { id:"thu", dow:"Thu", num:"04", title:"Deadlift Day", nick:"Pick It Up, Put It Down", plate:true,
-      sub:"Hinge day. Light weight, perfect form, walk away feeling powerful — not sore for 4 days.",
-      rules:'<b>Deadlift:</b> RPE 6–7, <span class="gold">perfect form or it doesn\'t count</span>. Rest <b>2–3 min</b> between sets.',
+    { id:"thu", dow:"Thu", num:"04", title:"Deadlift Day", nick:"Sexy Back HQ", plate:true,
+      sub:"Hinge day + your pull-up ladder. Light weight, perfect form — this is the sexy-back builder day.",
+      rules:'<b>Deadlift:</b> RPE 6–7, <span class="gold">perfect form or it doesn\'t count</span>. Rest <b>2–3 min</b> between sets.<br><b>Pull-up ladder:</b> dead hang → assisted → unassisted. That ladder is the sexy-back builder — climb it one rung at a time.',
       exercises:[
         {name:"Deadlift", spec:'3 × 5', wt:"75–95 lb", tag:"main", tagTxt:"Main lift", note:"Bar close, lats tight, stand tall. Reset every rep."},
+        {name:"Assisted Pull-Ups", spec:'3 × 5', wt:"machine / band assist", tag:"bw", tagTxt:"Bodyweight", note:"Moved here from Friday while you're fresh. Full hang to chin over. Assist is smart, not cheating — this is the ladder to unassisted."},
         {name:"Goblet Squat", spec:'2 × 6', wt:"35–45 lb", note:"Heavier goblet, fewer reps. Strong and smooth."},
         {name:"Lat Pulldown", spec:'3 × 10', wt:"moderate stack — 10 clean reps you control"},
-        {name:"Seated Cable Row", spec:'2 × 10', wt:"moderate stack — 10 clean reps you control", note:"Chest tall, no rocking back."},
-        {name:"Hammer Curls", spec:'2 × 12', wt:"15–20 lb", note:"Elbows pinned. Let the biceps do the work."}
+        {name:"Inverted Rows", spec:'2 × 10', wt:"bodyweight — bar / TRX", tag:"bw", tagTxt:"Bodyweight", note:"Body straight as a plank, pull chest to the bar. Bend knees or walk feet back to make it easier."},
+        {name:"Hammer Curls", spec:'2 × 12', wt:"15–20 lb", note:"Elbows pinned. Let the biceps do the work."},
+        {name:"Dead Hang", spec:'2 × 20–30 sec', wt:"bodyweight", tag:"bw", tagTxt:"Bodyweight", note:"Last one — just hang. Grip, shoulders, and step one of the pull-up ladder. Shake it out between sets."}
       ]},
     { id:"fri", dow:"Fri", num:"05", title:"Press + Mini Metcon", nick:"Fri-YAY Finish Line", plate:true,
       sub:"Press day plus the one real metcon of the week — short, spicy, and done before it gets miserable.",
       rules:'<b>Press:</b> RPE 6–7. For the EMOM: <span class="gold">rest the rest of every minute</span> — that rest is built in on purpose.',
       exercises:[
         {name:"Overhead Press", spec:'4 × 5', wt:"35–45 lb (or 15 lb DBs)", tag:"main", tagTxt:"Main lift", note:"Squeeze glutes, ribs down, press straight up."},
-        {name:"Assisted Pull-Ups", spec:'3 × 5', wt:"machine / band assist", note:"Full hang to chin over. Assist is smart, not cheating."},
+        {name:"Push-Up Progression", spec:'3 sets', wt:"knee / incline / full", tag:"bw", tagTxt:"Bodyweight", sets:3, note:"Pick the version you can own with clean form. Stop 2 reps before failure — every set."},
         {name:"DB Shoulder Press", spec:'2 × 10', wt:"15 lb each hand"},
         {name:"Face Pulls", spec:'2 × 15', wt:"light stack", note:"Pull to forehead, elbows high. Shoulder insurance."},
         {name:"EZ Bar Curl", spec:'2 × 10', wt:"30 lb to start"},
@@ -504,7 +507,8 @@
         {name:"Walking Lunges", spec:'2 rounds', wt:"bodyweight or 15 lb DBs", sets:2},
         {name:"Cable Kickbacks", spec:'2 × 12', wt:"light stack", note:"Slow kick, no swinging from the low back."},
         {name:"Abductor Machine", spec:'2 × 15', wt:"light–moderate stack"},
-        {name:"Core Circuit — Plank / Bird Dog / Dead Bug", spec:'2 rounds', wt:"bodyweight", sets:2, note:"Move station to station, rest as needed."}
+        {name:"Core Circuit — Plank / Bird Dog / Dead Bug", spec:'2 rounds', wt:"bodyweight", sets:2, note:"Move station to station, rest as needed."},
+        {name:"Hollow Body Hold", spec:'3 × 20 sec', wt:"bodyweight", tag:"bw", tagTxt:"Bodyweight", note:"Part of the core circuit — ribs tucked, low back pressed into the floor, legs low. The shake is normal."}
       ]},
     { id:"sun", dow:"Sun", num:"07", title:"Rest Day", nick:"Professional Recliner", plate:false, rest:true,
       sub:"Full rest. No workout, no guilt, no “making up” anything.",
@@ -632,7 +636,7 @@
       day.exercises.forEach(function(ex, i){
         var n = setsOf(ex), done = exDone(day, i);
         html += '<div class="ex'+(done?' done':'')+(ex.optional?' optional':'')+'" data-ex="'+i+'">';
-        if(ex.tag) html += '<span class="ex-tag '+(ex.tag==="main"?"tag-main":ex.tag==="fin"?"tag-fin":"tag-opt")+'">'+esc(ex.tagTxt)+'</span>';
+        if(ex.tag) html += '<span class="ex-tag '+(ex.tag==="main"?"tag-main":ex.tag==="fin"?"tag-fin":ex.tag==="bw"?"tag-bw":"tag-opt")+'">'+esc(ex.tagTxt)+'</span>';
         html += '<div class="ex-top"><div class="ex-num">'+(i+1)+'</div><div class="ex-main">';
         html += '<span class="ex-name">'+esc(ex.name)+'</span>';
         html += '<div class="ex-spec">'+esc(ex.spec)+(ex.wt ? ' · <span class="wt">'+esc(ex.wt)+'</span>' : '')+'</div>';
