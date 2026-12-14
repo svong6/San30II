@@ -305,6 +305,7 @@
   /* Today is the ring, not a badge — the label would be a second signal for the same thing. */
   .cal-cell .ctoday{display:none !important}
   .tracker-foot{padding:18px 18px 2px;color:var(--faint);font-size:12.5px;font-weight:600;line-height:1.6;text-align:center;max-width:42ch;margin:0 auto}
+  .photo-line{margin:16px 0 0;border-top:2px dotted #45456e;padding-top:14px;color:var(--faint);font-size:13px;font-weight:600;line-height:1.55}
   /* workout buddy — mascot, used in 2 spots only: tracker header + celebration */
   .buddy-tile{flex:none;width:92px;text-align:center}
   .buddy-tile img{width:92px;height:104px;object-fit:cover;object-position:50% 18%;border-radius:18px;border:2.5px solid var(--navy);box-shadow:0 5px 0 var(--navy);display:block;background:#23233f}
@@ -469,12 +470,8 @@
         </div>
         <div class="program-bar" id="trkBar" aria-hidden="true"></div>
         <div class="program-bar-lbls"><span>Week 1</span><span id="trkBarMid">Program progress</span><span>Week 10</span></div>
-        <div class="tracker-note"><b>Is 10 weeks enough to see it?</b> Yes — for a returning lifter starting light and staying consistent, 8–10 weeks is exactly the window where strength, measurements and photos start showing real change. Weeks 1–2 are form + habit. Weeks 3–6 the weights creep up. Weeks 7–10 is where it becomes visible.</div>
-        <div class="photo-strip">
-          <div class="ph-title">Photo check-ins</div>
-          <p>Same spot, same light, front + side + back. <b style="color:var(--ink)">Starting photos Mon Dec 14</b>, then at the end of Weeks 2, 4, 6, 8 and 10 — paired with the 4-question check-in below. Photos catch what the scale misses.</p>
-          <div class="photo-row" id="photoRow"></div>
-        </div>
+        <div class="tracker-note"><b>Is 10 weeks enough to see it?</b> Yes — for a returning lifter starting light and staying consistent, 8–10 weeks is exactly the window where strength, measurements and the mirror start showing real change. Weeks 1–2 are form + habit. Weeks 3–6 the weights creep up. Weeks 7–10 is where it becomes visible.</div>
+        <p class="photo-line">Progress photos: keep them in a phone album — Start, Week 5, Week 10. Same spot, same light. Photos catch what the scale misses.</p>
         <div class="weeks-stack" id="weeksStack"></div>
       </div>
       <p class="tracker-foot">A day lights up when every required set for that date is checked in Today. A week stamps complete when Mon · Tue · Thu · Fri are all done that week.</p>
@@ -482,7 +479,7 @@
 
     <div class="card">
       <h3>Biweekly check-in</h3>
-      <p>Do this with your photo check-ins — <b>end of Weeks 2, 4, 6, 8 &amp; 10</b> (see tracker above). The scale is one data point — these four questions tell the real story.</p>
+      <p>Do this every two weeks — <b>end of Weeks 2, 4, 6, 8 &amp; 10</b>. The scale is one data point — these four questions tell the real story.</p>
       <div id="checkinList"></div>
       <p style="margin-top:10px" id="checkinMsg">Answer honestly — 3 or 4 yeses means the plan is working. Keep going.</p>
     </div>
@@ -648,10 +645,35 @@
   function ymd(d){ return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
   function todayObj(){ return startOfDay(new Date()); }
   function mondayOf(d){ var x=startOfDay(d); var dow=(x.getDay()+6)%7; x.setDate(x.getDate()-dow); return x; }
-  function currentDateStrForDay(dayId){ return ymd(addDays(mondayOf(todayObj()), DAY_OFFSET[dayId])); }
+  /* The week shown in Today / Week is anchored to the program, not the raw
+     calendar week: before the program starts (e.g. Sun Dec 13) the viewed
+     week is Program Week 1 (Mon Dec 14 — Sun Dec 20), so a Monday checked
+     off early lands on 2026-12-14 — the exact date the tracker reads.
+     During the program, mondayOf(today) already falls on a program Monday
+     because the program itself starts on a Monday. */
+  function viewedMonday(){
+    var t = todayObj(); var start = startOfDay(PROGRAM_START);
+    var end = addDays(start, PROGRAM_WEEKS*7 - 1);
+    if(t < start) return start;
+    if(t > end) return mondayOf(t);
+    return mondayOf(t);
+  }
+  function currentDateStrForDay(dayId){ return ymd(addDays(viewedMonday(), DAY_OFFSET[dayId])); }
   function programDate(weekIdx, dayOffset){ return addDays(PROGRAM_START, weekIdx*7+dayOffset); }
   function fmtShort(d){ return MONTHS[d.getMonth()]+" "+d.getDate(); }
   function fmtFull(d){ return MONTHS[d.getMonth()]+" "+d.getDate()+", "+d.getFullYear(); }
+  /* Clear stray set keys dated before the program starts (e.g. test
+     check-offs stored under Mon Dec 7, 2026 by the old calendar-week
+     mapping). They belong to no program week and must not leave a
+     phantom completion behind. */
+  (function purgePreProgram(){
+    var startStr = ymd(PROGRAM_START); var changed = false;
+    Object.keys(state.sets||{}).forEach(function(k){
+      var m = /^(\d{4}-\d{2}-\d{2})_/.exec(k);
+      if(m && m[1] < startStr){ delete state.sets[k]; changed = true; }
+    });
+    if(changed) save();
+  })();
   /* Migrate legacy generic keys (mon-0-0) to date keys for the current week, once */
   (function migrateLegacy(){
     var legacy = Object.keys(state.sets||{}).filter(function(k){ return /^[a-z]{3}-\d+-\d+$/.test(k); });
@@ -765,7 +787,7 @@
     var day = DAYMAP[selectedId];
     var mount = document.getElementById("todayMount");
     var dayDateStr = currentDateStrForDay(day.id);
-    var dayDateObj = addDays(mondayOf(todayObj()), DAY_OFFSET[day.id]);
+    var dayDateObj = addDays(viewedMonday(), DAY_OFFSET[day.id]);
     var html = "";
     html += '<div class="day-card" data-dayid="'+day.id+'">';
     html += '<div class="day-head"><div class="day-badge"><span class="n">'+day.num+'</span><span class="u">'+day.dow.toUpperCase()+'</span></div>';
@@ -815,12 +837,12 @@
         renderTracker();
         if(nowDayDone && !wasDayDone){
           if(!state.celebratedWeeks) state.celebratedWeeks = {};
-          var wkKey = ymd(mondayOf(todayObj()));
+          var wkKey = ymd(viewedMonday());
           if(allLoaded && !state.celebratedWeeks[wkKey]){
             state.celebratedWeeks[wkKey] = 1; state.celebratedWeek = true; save();
             celebrate("BAR FULLY LOADED!", "Every plate is on — you just completed a full week of SAN LEVEL UP. Check the Progress tab: that week just stamped itself complete. Next week, same bar, maybe +5 lb where it was easy.", true);
           } else {
-            celebrate(dayObj.optionalDay ? "Bonus Day Done!" : "Day Done!", dayObj.title + " — every set checked off. " + (dayObj.plate ? "Plate loaded on the bar up top." : "Recovery banked.") + " Your Progress tracker just marked " + fmtFull(addDays(mondayOf(todayObj()), DAY_OFFSET[d])) + " done automatically.", false);
+            celebrate(dayObj.optionalDay ? "Bonus Day Done!" : "Day Done!", dayObj.title + " — every set checked off. " + (dayObj.plate ? "Plate loaded on the bar up top." : "Recovery banked.") + " Your Progress tracker just marked " + fmtFull(addDays(viewedMonday(), DAY_OFFSET[d])) + " done automatically.", false);
           }
         }
       });
@@ -879,11 +901,11 @@
     if(cur < 0){
       statusEl.textContent = "Starts Mon Dec 14, 2026";
       if(buddyCap) buddyCap.innerHTML = "Buddy's ready<br>for Mon Dec 14";
-      heroSub.textContent = "You start tomorrow. Take your starting photos Mon Dec 14, check off Monday's goblets, and Dec 14 lights up on this calendar by itself.";
+      heroSub.textContent = "You start tomorrow. Check off Monday's goblets and Dec 14 lights up on this calendar by itself.";
     } else if(cur >= PROGRAM_WEEKS){
       statusEl.textContent = completed===PROGRAM_WEEKS ? "Program complete — 10 / 10" : "Program window ended Feb 21, 2027";
       if(buddyCap) buddyCap.innerHTML = completed===PROGRAM_WEEKS ? "Buddy says:<br>10 weeks done" : "Buddy's proud<br>of every stamp";
-      heroSub.textContent = completed===PROGRAM_WEEKS ? "Ten weeks done. Compare your Week 10 photos to Day 1 — that's your proof." : "The 10-week window has ended. Every stamped week below is banked for good.";
+      heroSub.textContent = completed===PROGRAM_WEEKS ? "Ten weeks done. Every stamp below is banked — that's your proof." : "The 10-week window has ended. Every stamped week below is banked for good.";
     } else {
       statusEl.textContent = "You're in Week " + (cur+1) + " of 10";
       if(buddyCap) buddyCap.innerHTML = completeFlags[cur] ? "Week "+(cur+1)+"<br>stamped!" : "Buddy's in<br>Week "+(cur+1)+" with you";
@@ -898,28 +920,6 @@
       else if(bi===cur) seg.className = "now";
       bar.appendChild(seg);
     }
-    /* Photo check-ins: Start Dec 14, then end of Weeks 2/4/6/8/10 */
-    var photos = [
-      {w:"Start", label:"Starting photos", date:new Date(2026,11,14)},
-      {w:"Week 2", label:"Check-in photos", date:new Date(2026,11,27)},
-      {w:"Week 4", label:"Check-in photos", date:new Date(2027,0,10)},
-      {w:"Week 6", label:"Check-in photos", date:new Date(2027,0,24)},
-      {w:"Week 8", label:"Check-in photos", date:new Date(2027,1,7)},
-      {w:"Week 10", label:"Final photos", date:new Date(2027,1,21)}
-    ];
-    var pr = document.getElementById("photoRow"); pr.innerHTML = "";
-    photos.forEach(function(p){
-      var diffD = Math.floor((startOfDay(p.date) - t) / 86400000);
-      var cls = "", st = "";
-      if(diffD > 0){ st = "Upcoming"; }
-      else if(diffD >= -6){ cls = "due"; st = "Due now"; }
-      else { cls = "past"; st = "Window passed"; }
-      if(p.w==="Start" && diffD===1){ cls="due"; st="Tomorrow"; }
-      var div = document.createElement("div");
-      div.className = "photo-item "+cls;
-      div.innerHTML = '<div class="w">'+esc(p.w)+'</div><div class="d">'+fmtShort(p.date)+(p.date.getFullYear()!==2026 ? ", "+p.date.getFullYear() : "")+' &middot; '+esc(p.label)+'</div><span class="s">'+st+'</span>';
-      pr.appendChild(div);
-    });
     /* Weeks calendar */
     var html = "";
     for(var wi=0; wi<PROGRAM_WEEKS; wi++){
@@ -1035,7 +1035,7 @@
   /* ---------------- RESETS ---------------- */
   document.getElementById("resetWeekBtn").addEventListener("click", function(){
     /* Clear only this calendar week's dated sets — past stamped weeks stay in the tracker */
-    var mon = mondayOf(todayObj());
+    var mon = viewedMonday();
     for(var i=0;i<7;i++){
       var prefix = ymd(addDays(mon,i)) + "_";
       Object.keys(state.sets).forEach(function(k){ if(k.indexOf(prefix)===0) delete state.sets[k]; });
