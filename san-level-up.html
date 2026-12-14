@@ -1,0 +1,807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#17172b" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="SAN LEVEL UP" />
+<link rel="icon" href="data:," />
+<title>SAN LEVEL UP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet" />
+<style>
+  /* ===== SAN LEVEL UP — design system =====
+     Lead: Ink Navy + Sunny Yellow. Bumper-plate accents, one per day,
+     same vibrancy family: Raspberry / Ocean / Mint / Amber / Bubblegum / Peach / Sky.
+     Display: Anton (condensed sports-poster, uppercase, italic energy) · Body/UI: Archivo (sharp, confident, 400-800, expanded labels) */
+  :root{
+    --bg:#17172b;
+    --surface:#22223e;
+    --surface2:#2b2b4d;
+    --line:#3e3e66;
+    --ink:#ffffff;
+    --muted:#c9c9e4;
+    --faint:#9d9dc2;
+    --navy:#141428;
+    --navy2:#1b1b33;
+    --sun:#ffd166;
+    --sun-deep:#ffb703;
+    --lead:#ef476f;
+    --d-mon:#ef476f; --d-tue:#2a9fd8; --d-wed:#06d6a0; --d-thu:#ffb703; --d-fri:#ff5d8f; --d-sat:#ff8c42; --d-sun:#4cc9f0;
+    --radius:22px;
+    --bottom-padding:0px;
+    --shadow:0 12px 28px rgba(5,5,20,.35);
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);
+    font-family:"Archivo",system-ui,sans-serif;font-size:16px;line-height:1.5;font-weight:600;
+    padding-bottom:calc(100px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px)));
+    background-color:var(--bg);
+    /* Blended background: soft palette wash up top fading into base +
+       fine dot grid + faint oversized plate rings, all at whisper opacity */
+    background-image:
+      radial-gradient(560px 300px at 12% -40px, rgba(239,71,111,.20), transparent 65%),
+      radial-gradient(520px 280px at 92% 120px, rgba(42,159,216,.16), transparent 65%),
+      radial-gradient(480px 320px at 50% 62%, rgba(6,214,160,.07), transparent 65%),
+      radial-gradient(rgba(255,255,255,.045) 1.2px, transparent 1.3px);
+    background-size:auto,auto,auto,22px 22px;
+    background-attachment:scroll;
+    position:relative;
+  }
+  /* Faint concentric plate rings drifting behind content — depth, not decoration */
+  body::before{
+    content:"";position:fixed;right:-130px;top:34vh;width:340px;height:340px;border-radius:50%;z-index:0;pointer-events:none;
+    background:repeating-radial-gradient(circle, transparent 0 26px, rgba(255,255,255,.035) 26px 28px);
+    -webkit-mask-image:radial-gradient(circle,#000 55%,transparent 72%);mask-image:radial-gradient(circle,#000 55%,transparent 72%);
+  }
+  body::after{
+    content:"";position:fixed;left:-150px;bottom:-60px;width:380px;height:380px;border-radius:50%;z-index:0;pointer-events:none;
+    background:repeating-radial-gradient(circle, transparent 0 30px, rgba(255,209,102,.04) 30px 32px);
+    -webkit-mask-image:radial-gradient(circle,#000 50%,transparent 70%);mask-image:radial-gradient(circle,#000 50%,transparent 70%);
+  }
+  header,main,nav{position:relative;z-index:1}
+  button{font-family:inherit;cursor:pointer}
+  .wrap{max-width:520px;margin:0 auto;padding:0 16px}
+
+  /* ---------- HEADER / WORDMARK ---------- */
+  header{
+    background:linear-gradient(140deg,#ef476f 0%,#ff7b54 30%,#ffb703 62%,#06d6a0 105%);
+    padding:26px 0 24px;position:relative;overflow:hidden;color:var(--navy);
+  }
+  /* plate rings printed into the header, tone-on-tone */
+  header::before{
+    content:"";position:absolute;right:-64px;top:-64px;width:250px;height:250px;border-radius:50%;pointer-events:none;
+    background:repeating-radial-gradient(circle, transparent 0 20px, rgba(255,255,255,.20) 20px 23px);
+  }
+  header::after{
+    content:"";position:absolute;left:-70px;bottom:-110px;width:220px;height:220px;border-radius:50%;pointer-events:none;
+    background:repeating-radial-gradient(circle, transparent 0 18px, rgba(20,20,40,.10) 18px 21px);
+  }
+  header .wrap{position:relative;z-index:2}
+  .kicker{display:inline-flex;align-items:center;gap:7px;background:var(--navy);color:#fff;font-family:"Archivo",sans-serif;font-weight:800;letter-spacing:.18em;font-stretch:125%;font-size:11px;text-transform:uppercase;padding:7px 12px;border-radius:999px;box-shadow:0 6px 14px rgba(20,20,40,.28)}
+  .kicker::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sun);box-shadow:0 0 0 3px rgba(255,209,102,.35)}
+  /* Logo lockup: SAN stacked small over LEVEL UP, LEVEL UP in a navy stamp */
+  h1{font-family:"Anton",sans-serif;font-weight:400;line-height:.9;font-size:clamp(34px,9vw,44px);margin:16px 0 6px;letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+  h1 .up{display:block;font-size:clamp(62px,17vw,84px);line-height:.92;letter-spacing:.015em;font-style:italic;color:#fff;background:var(--navy);border-radius:14px;padding:10px 18px 14px 14px;margin-top:8px;box-shadow:0 8px 0 rgba(20,20,40,.22),0 18px 30px rgba(20,20,40,.25);transform:rotate(-1.2deg) skewX(-5deg);width:fit-content;max-width:100%}
+  h1 .up::after{content:"";display:block;height:6px;border-radius:3px;margin-top:8px;background:linear-gradient(90deg,var(--d-mon),var(--d-thu),var(--d-wed),var(--d-tue))}
+  .tagline{color:#33160f;font-size:15.5px;font-weight:700;margin:14px 0 18px;max-width:44ch}
+  .tagline strong{color:var(--navy);background:rgba(255,255,255,.8);padding:1px 7px;border-radius:7px;font-weight:800;white-space:nowrap}
+
+  /* plate loader — designed artwork: white card, navy bar, bumper plates */
+  .plate-zone{background:#fff;border:2.5px solid var(--navy);border-radius:20px;padding:15px 15px 13px;box-shadow:0 7px 0 var(--navy),0 20px 32px rgba(20,20,40,.28);color:var(--navy)}
+  .plate-top{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:11px}
+  .plate-top .lbl{font-family:"Anton",sans-serif;font-weight:400;letter-spacing:.08em;font-size:16px;text-transform:uppercase}
+  .plate-top .pct{font-family:"Anton",sans-serif;font-weight:400;font-size:24px;color:var(--navy);line-height:1;background:var(--sun);border:2px solid var(--navy);padding:6px 13px 4px;border-radius:999px;min-width:78px;text-align:center}
+  .bar-row{display:flex;align-items:center;gap:3px}
+  .bar-end{width:14px;height:12px;border-radius:4px;background:var(--navy);flex:none}
+  .bar-shaft{flex:1;height:12px;border-radius:6px;background:var(--navy)}
+  .plate{flex:none;width:37px;border-radius:8px;border:2.5px solid var(--navy);background:#ececf4;display:flex;align-items:center;justify-content:center;font-family:"Anton",sans-serif;font-weight:400;font-size:11px;letter-spacing:.04em;color:#8f8fb0;transition:transform .35s cubic-bezier(.34,1.56,.64,1),background .3s,color .3s,box-shadow .3s;box-shadow:inset 0 0 0 3px rgba(255,255,255,.65)}
+  .plate.p45{height:58px}.plate.p25{height:49px}.plate.p10{height:41px}
+  .plate.on{color:#fff;box-shadow:0 5px 0 var(--navy),inset 0 2px 0 rgba(255,255,255,.5);animation:platepop .45s cubic-bezier(.34,1.56,.64,1)}
+  .plate[data-plate="mon"].on{background:linear-gradient(180deg,#ff7d9c,var(--d-mon))}
+  .plate[data-plate="tue"].on{background:linear-gradient(180deg,#5cb8e6,var(--d-tue))}
+  .plate[data-plate="thu"].on{background:linear-gradient(180deg,var(--sun),var(--d-thu));color:var(--navy)}
+  .plate[data-plate="fri"].on{background:linear-gradient(180deg,#ff8fab,var(--d-fri))}
+  .plate[data-plate="sat"].on{background:linear-gradient(180deg,#ffa26b,var(--d-sat))}
+  @keyframes platepop{0%{transform:scale(.6) translateY(6px) rotate(-4deg)}60%{transform:scale(1.16) rotate(2deg)}100%{transform:scale(1)}}
+  .plate-meta{display:flex;justify-content:space-between;gap:8px;margin-top:12px;font-size:13.5px;color:#55536e;font-weight:700;flex-wrap:wrap}
+  .plate-meta b{color:var(--navy);font-weight:800}
+  .plate-msg{color:var(--lead);font-weight:800}
+
+  /* ---------- DAY PICKER ---------- */
+  .day-picker{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:20px 0 6px}
+  .day-chip{--chip:#8f8fb0;min-width:0;min-height:64px;border-radius:16px;border:2px solid var(--line);background:var(--surface);color:var(--muted);padding:8px 3px;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:all .18s}
+  .day-chip:nth-child(1){--chip:var(--d-mon)}.day-chip:nth-child(2){--chip:var(--d-tue)}.day-chip:nth-child(3){--chip:var(--d-wed)}.day-chip:nth-child(4){--chip:var(--d-thu)}.day-chip:nth-child(5){--chip:var(--d-fri)}.day-chip:nth-child(6){--chip:var(--d-sat)}.day-chip:nth-child(7){--chip:var(--d-sun)}
+  .day-chip .dow{font-family:"Anton",sans-serif;font-weight:400;font-size:16px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink)}
+  .day-chip .dsub{font-size:8.5px;white-space:nowrap;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-stretch:115%}
+  .day-chip .dot{width:9px;height:9px;border-radius:50%;background:#3e3e66;margin-top:4px}
+  .day-chip.done .dot{background:var(--chip);box-shadow:0 0 0 3px rgba(255,255,255,.14)}
+  .day-chip.active{border-color:var(--chip);background:var(--surface2);box-shadow:0 5px 0 var(--chip);transform:translateY(-2px)}
+  .day-chip:active{transform:scale(.96)}
+
+  /* ---------- DAY CARD ---------- */
+  .day-card{--day:var(--sun);margin-top:14px;background:linear-gradient(180deg,var(--surface2),var(--surface));border:2px solid var(--line);border-top:9px solid var(--day);border-radius:24px;padding:22px 18px 18px;box-shadow:var(--shadow)}
+  .day-card[data-dayid="mon"]{--day:var(--d-mon)}.day-card[data-dayid="tue"]{--day:var(--d-tue)}.day-card[data-dayid="wed"]{--day:var(--d-wed)}.day-card[data-dayid="thu"]{--day:var(--d-thu)}.day-card[data-dayid="fri"]{--day:var(--d-fri)}.day-card[data-dayid="sat"]{--day:var(--d-sat)}.day-card[data-dayid="sun"]{--day:var(--d-sun)}
+  .day-head{display:flex;align-items:flex-start;gap:14px}
+  .day-badge{flex:none;width:58px;height:58px;border-radius:17px;background:var(--day);border:2.5px solid rgba(255,255,255,.9);display:flex;flex-direction:column;align-items:center;justify-content:center;font-family:"Anton",sans-serif;color:var(--navy);box-shadow:0 5px 0 rgba(0,0,0,.30)}
+  .day-badge .n{font-weight:400;font-size:25px;line-height:1}
+  .day-badge .u{font-family:"Archivo",sans-serif;font-weight:800;font-size:9px;letter-spacing:.16em}
+  .day-title{font-family:"Anton",sans-serif;font-weight:400;font-size:38px;line-height:.95;margin:0;letter-spacing:.02em;text-transform:uppercase;font-style:italic;transform:skewX(-4deg);transform-origin:left center}
+  .day-nick{color:var(--day);font-weight:800;font-style:italic;font-size:16.5px;margin-top:5px;letter-spacing:.01em}
+  .day-sub{color:var(--muted);font-size:14px;margin-top:4px}
+  .day-progress{margin-top:16px}
+  .dp-track{height:12px;border-radius:999px;background:var(--navy);overflow:hidden;border:1px solid var(--line)}
+  .dp-fill{height:100%;width:0%;border-radius:999px;background:var(--day);transition:width .45s cubic-bezier(.22,1,.36,1)}
+  .dp-txt{font-size:13px;color:var(--muted);margin-top:8px;font-weight:700}
+  .dp-txt b{background:var(--day);color:var(--navy);padding:2px 9px;border-radius:999px;font-weight:800;white-space:nowrap}
+  .rules{margin-top:14px;background:#fff6d9;border:2px solid var(--sun);border-radius:16px;padding:12px 14px;font-size:14px;color:#43330a;line-height:1.55;font-weight:700}
+  .rules b{color:var(--navy);font-weight:800}
+  .rules .gold{color:#8a5a00;font-weight:800;background:#ffe69a;padding:0 5px;border-radius:6px;white-space:nowrap}
+
+  /* exercises */
+  .ex-list{margin-top:6px;display:flex;flex-direction:column}
+  .ex{padding:16px 2px 14px;border-bottom:2px dotted #45456e}
+  .ex:last-child{border-bottom:none}
+  .ex-top{display:flex;gap:12px;align-items:flex-start}
+  .ex-num{flex:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;margin-top:2px;font-family:"Anton",sans-serif;font-weight:400;font-size:14px;color:var(--muted);transition:all .3s;background:var(--navy)}
+  .ex.done .ex-num{background:var(--day);border-color:var(--day);color:var(--navy)}
+  .ex-main{flex:1;min-width:0}
+  .ex-name{font-weight:800;font-size:18.5px;line-height:1.25;display:inline;background-image:linear-gradient(currentColor,currentColor);background-size:0% 2.5px;background-repeat:no-repeat;background-position:0 60%;transition:background-size .45s ease,color .3s}
+  .ex.done .ex-name{background-size:100% 2.5px;color:var(--faint)}
+  .ex-spec{color:var(--muted);font-size:14.5px;margin-top:2px;font-weight:700}
+  .ex-spec .wt{color:var(--sun);font-weight:800}
+  .ex-note{color:var(--faint);font-size:13.5px;margin-top:3px}
+  .ex-tag{display:inline-block;font-family:"Archivo",sans-serif;font-weight:800;font-stretch:125%;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;padding:4px 10px;border-radius:999px;margin-bottom:7px}
+  .tag-main{background:var(--day);color:var(--navy);border:2px solid rgba(255,255,255,.55)}
+  .tag-fin{background:var(--navy);color:var(--sun);border:2px solid var(--sun)}
+  .tag-opt{background:transparent;color:var(--muted);border:2px dashed var(--line)}
+  .sets{display:flex;gap:9px;margin-top:12px;flex-wrap:wrap;padding-left:40px}
+  .set-btn{width:52px;height:52px;border-radius:14px;border:2px solid var(--line);background:var(--navy);color:var(--faint);font-family:"Anton",sans-serif;font-weight:400;font-size:18px;display:flex;align-items:center;justify-content:center;transition:transform .15s,background .2s,border-color .2s,color .2s,box-shadow .2s}
+  .set-btn:active{transform:scale(.9)}
+  .set-btn.on{background:var(--day);border-color:rgba(255,255,255,.75);color:var(--navy);box-shadow:0 5px 0 rgba(0,0,0,.32);animation:setpop .3s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes setpop{0%{transform:scale(.75)}60%{transform:scale(1.13)}100%{transform:scale(1)}}
+  .set-btn .chk{display:none;font-size:22px;font-weight:800}
+  .set-btn.on .chk{display:block}
+  .set-btn.on .num{display:none}
+  .ex.optional .ex-name{font-size:17px}
+
+  .day-done-banner{display:none;margin-top:16px;border-radius:18px;padding:18px 16px;text-align:center;background:var(--day);border:2.5px solid rgba(255,255,255,.8);color:var(--navy);box-shadow:0 7px 0 rgba(0,0,0,.28)}
+  .day-done-banner.show{display:block;animation:bannerin .5s cubic-bezier(.34,1.56,.64,1)}
+  @keyframes bannerin{from{transform:scale(.92);opacity:0}to{transform:scale(1);opacity:1}}
+  .day-done-banner .big{font-family:"Anton",sans-serif;font-weight:400;font-size:30px;line-height:.95;text-transform:uppercase;font-style:italic;letter-spacing:.02em}
+  .day-done-banner p{margin:6px 0 0;font-size:14.5px;font-weight:700}
+  .rest-card{text-align:center;padding:28px 10px 14px}
+  .rest-card .big{font-family:"Anton",sans-serif;font-weight:400;font-size:34px;line-height:.95;text-transform:uppercase;font-style:italic;color:var(--day)}
+  .rest-card p{color:var(--muted);margin:9px 0 0;font-weight:700}
+
+  /* ---------- VIEWS / CARDS ---------- */
+  .view{display:none}
+  .view.active{display:block;animation:viewin .3s ease}
+  @keyframes viewin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+  .sec-title{font-family:"Anton",sans-serif;font-weight:400;font-size:40px;line-height:.95;margin:24px 0 5px;text-transform:uppercase;font-style:italic;letter-spacing:.02em}
+  .sec-title::after{content:"";display:block;width:52px;height:6px;border-radius:3px;margin-top:9px;background:linear-gradient(90deg,var(--lead),var(--sun),var(--d-wed))}
+  .sec-sub{color:var(--muted);font-size:14.5px;margin:0 0 16px;font-weight:700}
+  .card{--accent:var(--sun);background:linear-gradient(180deg,var(--surface2),var(--surface));border:2px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .card h3{font-family:"Anton",sans-serif;font-weight:400;font-size:22px;letter-spacing:.03em;text-transform:uppercase;margin:0 0 9px;color:var(--ink);display:flex;align-items:center;gap:9px}
+  .card h3::before{content:"";flex:none;width:10px;height:10px;border-radius:3px;background:var(--accent);transform:rotate(45deg)}
+  #view-week .card:nth-of-type(2){--accent:var(--d-tue)} #view-week .card:nth-of-type(3){--accent:var(--d-wed)}
+  #view-fuel .card:nth-of-type(1){--accent:var(--d-mon)} #view-fuel .card:nth-of-type(2){--accent:var(--d-thu)} #view-fuel .card:nth-of-type(3){--accent:var(--d-tue)} #view-fuel .card:nth-of-type(4){--accent:var(--d-fri)} #view-fuel .card:nth-of-type(5){--accent:var(--d-sun)} #view-fuel .card:nth-of-type(6){--accent:var(--d-wed)}
+  #view-progress .card:nth-of-type(1){--accent:var(--d-wed)} #view-progress .card:nth-of-type(2){--accent:var(--d-thu)} #view-progress .card:nth-of-type(3){--accent:var(--d-mon)}
+  #shopMount .card:nth-child(1){--accent:var(--d-mon)} #shopMount .card:nth-child(2){--accent:var(--d-thu)} #shopMount .card:nth-child(3){--accent:var(--d-wed)} #shopMount .card:nth-child(4){--accent:var(--d-sat)}
+  .card p{margin:0 0 8px;color:var(--muted);font-size:14.5px;font-weight:700}
+  .card p b,.card li b{color:var(--ink);font-weight:800}
+  .card ul{margin:0;padding-left:19px;color:var(--muted);font-size:14.5px;font-weight:700}
+  .card li{margin-bottom:6px}
+  .card li::marker{color:var(--accent)}
+
+  .week-row{--chip:var(--sun);display:flex;align-items:center;gap:12px;padding:13px 2px;border-bottom:2px dotted #45456e;width:100%;background:none;border-top:none;border-left:none;border-right:none;color:var(--ink);text-align:left;min-height:58px;font-family:"Archivo",sans-serif}
+  .week-row:last-child{border-bottom:none}
+  .week-row[data-day="mon"]{--chip:var(--d-mon)}.week-row[data-day="tue"]{--chip:var(--d-tue)}.week-row[data-day="wed"]{--chip:var(--d-wed)}.week-row[data-day="thu"]{--chip:var(--d-thu)}.week-row[data-day="fri"]{--chip:var(--d-fri)}.week-row[data-day="sat"]{--chip:var(--d-sat)}.week-row[data-day="sun"]{--chip:var(--d-sun)}
+  .week-row .wb{flex:none;width:46px;height:46px;border-radius:12px;background:var(--navy);border:2px solid var(--chip);display:flex;align-items:center;justify-content:center;font-family:"Anton",sans-serif;font-weight:400;font-size:15px;letter-spacing:.03em;color:var(--chip)}
+  .week-row.done .wb{background:var(--chip);color:var(--navy);border-color:var(--chip)}
+  .week-row .wt2{flex:1;min-width:0}
+  .week-row .wt2 .a{font-weight:800;font-size:16px}
+  .week-row .wt2 .b{color:var(--muted);font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .week-row .st{font-weight:800;font-size:11.5px;letter-spacing:.06em;color:var(--faint);text-transform:uppercase;background:var(--navy);padding:5px 9px;border-radius:999px;white-space:nowrap}
+  .week-row.done .st{color:var(--navy);background:var(--chip)}
+
+  /* water */
+  .water-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+  .water-btn{min-height:54px;border-radius:14px;border:2px solid var(--line);background:var(--navy);color:var(--muted);font-family:"Anton",sans-serif;font-weight:400;font-size:15px;letter-spacing:.03em;transition:all .2s}
+  .water-btn.on{background:linear-gradient(180deg,#5cb8e6,var(--d-tue));border-color:#9fd8f5;color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.3)}
+  .water-btn:active{transform:scale(.93)}
+
+  /* checklists */
+  .check-row{display:flex;align-items:center;gap:12px;width:100%;background:none;border:none;border-bottom:2px dotted #45456e;color:var(--ink);padding:11px 2px;text-align:left;min-height:50px;font-size:15.5px;font-weight:700;font-family:"Archivo",sans-serif}
+  .check-row:last-child{border-bottom:none}
+  .box{flex:none;width:31px;height:31px;border-radius:10px;border:2px solid var(--line);background:var(--navy);display:flex;align-items:center;justify-content:center;color:transparent;font-weight:800;font-size:16px;transition:all .2s}
+  .check-row.on .box{background:var(--d-wed);border-color:var(--d-wed);color:var(--navy)}
+  .check-row.on .lbl{color:var(--faint);text-decoration:line-through}
+  .check-row:active .box{transform:scale(.88)}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:12px 20px;border-radius:14px;border:2px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:800;font-stretch:115%;letter-spacing:.02em;font-size:15.5px;width:100%;font-family:"Archivo",sans-serif;box-shadow:0 5px 0 rgba(0,0,0,.25)}
+  .btn.gold{background:var(--sun);color:var(--navy);border-color:var(--navy);box-shadow:0 5px 0 var(--navy)}
+  .btn:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+  .btn-row{display:flex;gap:10px}
+  .btn-row .btn{flex:1}
+
+  /* ---------- BOTTOM NAV ---------- */
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:50;background:rgba(20,20,40,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:2px solid var(--line);padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))}
+  .nav-in{max-width:520px;margin:0 auto;display:flex;padding:6px 8px 4px;gap:4px}
+  .nav-btn{flex:1;background:none;border:none;color:var(--faint);padding:8px 2px 9px;min-height:60px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-family:"Archivo",sans-serif;font-weight:800;font-stretch:125%;font-size:11px;letter-spacing:.1em;text-transform:uppercase;transition:all .2s}
+  .nav-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .nav-btn.active{color:var(--navy);background:var(--sun)}
+  .nav-btn:active{transform:scale(.94)}
+
+  /* ---------- CELEBRATION ---------- */
+  .celebrate{position:fixed;inset:0;z-index:100;display:none;align-items:center;justify-content:center;background:rgba(12,12,28,.76);backdrop-filter:blur(4px);padding:24px}
+  .celebrate.show{display:flex}
+  .cel-card{background:#fff;border:3px solid var(--navy);border-radius:26px;padding:32px 24px 26px;text-align:center;max-width:400px;width:100%;color:var(--navy);box-shadow:0 10px 0 var(--navy),0 28px 60px rgba(0,0,0,.55);animation:bannerin .5s cubic-bezier(.34,1.56,.64,1);position:relative;overflow:hidden}
+  .cel-card::before{content:"";position:absolute;top:0;left:0;right:0;height:12px;background:linear-gradient(90deg,var(--d-mon),var(--d-thu),var(--d-wed),var(--d-tue),var(--d-fri))}
+  .cel-card .big{font-family:"Anton",sans-serif;font-weight:400;font-size:44px;line-height:.92;text-transform:uppercase;font-style:italic;letter-spacing:.01em;color:var(--navy)}
+  .cel-card p{color:#44425e;margin:11px 0 19px;font-size:15.5px;font-weight:700}
+  .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+  .confetti i{position:absolute;top:-12px;width:9px;height:14px;border-radius:3px;animation:fall linear forwards}
+  @keyframes fall{to{transform:translateY(440px) rotate(560deg);opacity:.95}}
+
+  footer{color:var(--faint);font-size:13px;font-weight:700;text-align:center;padding:24px 16px 8px;max-width:520px;margin:0 auto}
+  @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms !important;transition-duration:.01ms !important}}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="kicker">Beginner-strong · Start light · Stay consistent</div>
+    <h1>SAN <span class="up">LEVEL UP</span></h1>
+    <p class="tagline">Powerlifting roots, CrossFit flavor, <strong>zero gung-ho</strong>. Leave 3 in the tank, check the boxes, load the bar.</p>
+
+    <div class="plate-zone" aria-label="Weekly plate loader">
+      <div class="plate-top">
+        <span class="lbl">This week's bar</span>
+        <span class="pct" id="weekPct">0%</span>
+      </div>
+      <div class="bar-row" id="plateRow">
+        <div class="bar-end"></div>
+        <div class="plate p45" data-plate="mon">MON</div>
+        <div class="plate p45" data-plate="tue">TUE</div>
+        <div class="plate p25" data-plate="thu">THU</div>
+        <div class="plate p25" data-plate="fri">FRI</div>
+        <div class="plate p10" data-plate="sat">SAT</div>
+        <div class="bar-shaft"></div>
+        <div class="bar-end"></div>
+      </div>
+      <div class="plate-meta">
+        <span><b id="plateCount">0 of 5</b> plates loaded</span>
+        <span class="plate-msg" id="plateMsg">Bar's empty. Let's fix that.</span>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ TODAY ============ -->
+  <section class="view active" id="view-today">
+    <div class="day-picker" id="dayPicker" role="tablist" aria-label="Pick a day"></div>
+    <div id="todayMount"></div>
+  </section>
+
+  <!-- ============ WEEK ============ -->
+  <section class="view" id="view-week">
+    <h2 class="sec-title">The Week</h2>
+    <p class="sec-sub">Five training days, one walk day, one full rest. Low volume on purpose — you finish fresh, not fried. Tap any day to open it.</p>
+    <div class="card" style="padding:6px 16px" id="weekList"></div>
+    <div class="card">
+      <h3>How this levels up</h3>
+      <ul>
+        <li><b>Main lifts first</b> — goblet squat, bench, deadlift, press. Everything else is support.</li>
+        <li><b>RPE 6–7 always</b> — every set should feel like you had 3 more reps in you. That's the whole rule.</li>
+        <li><b>Rest 2–3 min</b> on main lifts, 60–90 sec on accessories. No rushing, no circuits except Friday's mini one.</li>
+        <li><b>+5 lb rule</b> — only add weight when <b>every</b> set and rep was clean and comfortable.</li>
+        <li><b>Finishers are short</b> — 6–8 minutes max, with built-in rest. Gassed? Scale down or stop. That's smart, not soft.</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Fresh week?</h3>
+      <p>Plates and check-offs stick around until you clear them. Start each Monday clean:</p>
+      <button class="btn" id="resetWeekBtn" type="button">Reset this week's check-offs</button>
+    </div>
+  </section>
+
+  <!-- ============ FUEL ============ -->
+  <section class="view" id="view-fuel">
+    <h2 class="sec-title">Fuel</h2>
+    <p class="sec-sub">Same simple template that worked in SAN 30. No tracking apps, no weighing food — just eat the template, hit the water, take the supps.</p>
+
+    <div class="card">
+      <h3>Breakfast — pick one</h3>
+      <ul>
+        <li>Coffee + 2 dates + Kerrygold butter + sea salt + protein shake</li>
+        <li>Greek yogurt + berries</li>
+        <li>Eggs + toast + fruit</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Lunch</h3>
+      <p>Rotisserie chicken + microwave rice + frozen veggies. Done in 5 minutes, works every single day.</p>
+    </div>
+    <div class="card">
+      <h3>Dinner</h3>
+      <p>Salmon <b>or</b> ground turkey + rice + vegetables. Big plate, real food, nothing fancy.</p>
+    </div>
+    <div class="card">
+      <h3>Snacks on deck</h3>
+      <p>Greek yogurt · cottage cheese · string cheese · jerky · popcorn · dark chocolate · dates</p>
+    </div>
+
+    <div class="card">
+      <h3>Water — 100 oz</h3>
+      <p>Tap a bottle each time you finish 20 oz. Five bottles = goal smashed.</p>
+      <div class="water-grid" id="waterGrid"></div>
+      <p style="margin-top:10px"><b id="waterTxt">0 / 100 oz</b> <span id="waterMsg">— let's get the first one down.</span></p>
+    </div>
+
+    <div class="card">
+      <h3>Daily supplements</h3>
+      <div id="suppList"></div>
+    </div>
+  </section>
+
+  <!-- ============ SHOP ============ -->
+  <section class="view" id="view-shop">
+    <h2 class="sec-title">Shop</h2>
+    <p class="sec-sub">Trader Joe's / Albertsons / Vons run. Tap items off as they land in the cart — the list resets when you clear it.</p>
+    <div id="shopMount"></div>
+    <button class="btn" id="resetShopBtn" type="button">Clear shopping list</button>
+  </section>
+
+  <!-- ============ PROGRESS ============ -->
+  <section class="view" id="view-progress">
+    <h2 class="sec-title">Progress</h2>
+    <p class="sec-sub">Check in every 2 weeks. The scale is one data point — these four questions tell the real story.</p>
+
+    <div class="card">
+      <h3>Biweekly check-in</h3>
+      <div id="checkinList"></div>
+      <p style="margin-top:10px" id="checkinMsg">Answer honestly — 3 or 4 yeses means the plan is working. Keep going.</p>
+    </div>
+
+    <div class="card">
+      <h3>The +5 lb rule</h3>
+      <p>Add <b>5 lb</b> to a lift only when <b>all</b> reps felt comfortable and <b>every</b> set was clean — good form, no grinding, reps in the tank.</p>
+      <p>If even one set got ugly? Same weight next week. No ego, no rush. That's how beginner-strong turns into actually strong.</p>
+    </div>
+
+    <div class="card">
+      <h3>Fat-loss reality check</h3>
+      <ul>
+        <li><b>Training:</b> 5 days of lifting + short finishers builds the muscle that burns more all day.</li>
+        <li><b>Walking:</b> Wednesday's 30 minutes counts. Daily steps count more than any finisher.</li>
+        <li><b>Food:</b> you already know — the Fuel template, most days, most of the time. Not perfect. Consistent.</li>
+        <li><b>Sleep:</b> muscle is built and fat is lost on recovery. Protect it where you can.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>Start light. Check the box. Load the plate. — SAN LEVEL UP</footer>
+</main>
+
+<!-- ============ BOTTOM NAV ============ -->
+<nav aria-label="Main">
+  <div class="nav-in">
+    <button class="nav-btn active" data-nav="today" type="button">
+      <svg viewBox="0 0 24 24"><path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/></svg>
+      Today
+    </button>
+    <button class="nav-btn" data-nav="week" type="button">
+      <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+      Week
+    </button>
+    <button class="nav-btn" data-nav="fuel" type="button">
+      <svg viewBox="0 0 24 24"><path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-1.5-.5-2.5-1.5-4-.3 1-1 1.8-2 2.2C16 6 14.5 4 12 3z"/><path d="M12 21a6.5 6.5 0 0 1-6.5-6.5c0-1 .2-2 .6-2.9"/></svg>
+      Fuel
+    </button>
+    <button class="nav-btn" data-nav="shop" type="button">
+      <svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.6"/><circle cx="17" cy="20" r="1.6"/><path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h7.9a1.5 1.5 0 0 0 1.5-1.2L20 8H6"/></svg>
+      Shop
+    </button>
+    <button class="nav-btn" data-nav="progress" type="button">
+      <svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/></svg>
+      Progress
+    </button>
+  </div>
+</nav>
+
+<!-- ============ CELEBRATION ============ -->
+<div class="celebrate" id="celebrate" role="dialog" aria-modal="true">
+  <div class="cel-card">
+    <div class="confetti" id="confetti"></div>
+    <div class="big" id="celTitle">Day Done!</div>
+    <p id="celMsg"></p>
+    <button class="btn gold" id="celClose" type="button">Let's go</button>
+  </div>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var KEY = "san-level-up-v1";
+  var state = {};
+  try { state = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch(e){ state = {}; }
+  if(!state.sets) state.sets = {};
+  if(!state.water) state.water = 0;
+  if(!state.shop) state.shop = {};
+  if(!state.supps) state.supps = {};
+  if(!state.checkin) state.checkin = {};
+  if(state.celebratedWeek === undefined) state.celebratedWeek = false;
+  function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+
+  /* ---------------- DATA ---------------- */
+  var DAYS = [
+    { id:"mon", dow:"Mon", num:"01", title:"Squat Day", nick:"Goblet Squat Party", plate:true,
+      sub:"Goblet is the star today — no barbell required. Light, deep, clean reps.",
+      rules:'<b>Main lift:</b> RPE 6–7, <span class="gold">leave 3 in the tank</span>. Rest <b>2–3 min</b> between goblet sets.',
+      exercises:[
+        {name:"Goblet Squat", spec:'3 × 8–10', wt:"35–45 lb", tag:"main", tagTxt:"Main lift", note:"Sit between your heels, chest tall. This IS the squat — own it."},
+        {name:"Romanian Deadlift", spec:'2 × 8', wt:"50–70 lb total", note:"Hinge, soft knees, feel the hamstrings load."},
+        {name:"Leg Press", spec:'2 × 10', wt:"light–moderate, full control", note:"Feet high-ish for glutes, never lock out hard."},
+        {name:"Standing Calf Raise", spec:'2 × 12', wt:"bodyweight or 15 lb DBs", note:"Full stretch at the bottom, pause at the top."},
+        {name:"Dead Bugs", spec:'2 × 10', wt:"bodyweight", note:"Low back glued to the floor the whole set."},
+        {name:"Back Squat Practice", spec:'2 × 5', wt:"empty bar · 45 lb, form only", tag:"opt", tagTxt:"Optional — only if you feel like it", optional:true, note:"Technique playtime. Skip it guilt-free — the day still counts as done."}
+      ]},
+    { id:"tue", dow:"Tue", num:"02", title:"Bench Day", nick:"Push Day, But Make It Fun", plate:true,
+      sub:"Classic push day with a tiny cardio kicker at the end. In and out in about 45.",
+      rules:'<b>Bench:</b> RPE 6–7, <span class="gold">leave 3 in the tank</span>. Rest <b>2–3 min</b>. Accessories 60–90 sec.',
+      exercises:[
+        {name:"Bench Press", spec:'4 × 5', wt:"45–55 lb", tag:"main", tagTxt:"Main lift", note:"Bar to chest, smooth press. No grinding — ever."},
+        {name:"One-Arm DB Row", spec:'3 × 8 / side', wt:"25–30 lb", note:"Flat back, pull to your hip, squeeze."},
+        {name:"Incline DB Press", spec:'2 × 10', wt:"15–20 lb each hand"},
+        {name:"Cable Lateral Raise", spec:'2 × 12', wt:"light stack, or 8–10 lb DBs", note:"Lead with elbows, stop at shoulder height."},
+        {name:"Tricep Pushdown", spec:'2 × 12', wt:"light–moderate stack"},
+        {name:"Finisher — Bike Intervals", spec:'6 min · 30 sec hard / 90 sec easy', wt:"or sled push / farmer carry EMOM", tag:"fin", tagTxt:"Finisher · 6 min max", sets:1, note:"Hard means hard-ish, not dying. You should finish feeling worked, not wrecked."}
+      ]},
+    { id:"wed", dow:"Wed", num:"03", title:"Active Recovery", nick:"Walk It Out Wednesday", plate:false,
+      sub:"No lifting. Movement is the workout today — this is where fat loss quietly happens.",
+      rules:'<b>Keep it easy.</b> You should be able to hold a conversation the whole walk.',
+      exercises:[
+        {name:"Walk", spec:'30 min', wt:"easy pace, outside if you can", sets:1, note:"Podcast, music, fresh air. Just move."},
+        {name:"Stretch", spec:'10 min', wt:"hips, hamstrings, chest, back", sets:1, note:"Nothing intense — just open everything up."}
+      ]},
+    { id:"thu", dow:"Thu", num:"04", title:"Deadlift Day", nick:"Pick It Up, Put It Down", plate:true,
+      sub:"Hinge day. Light weight, perfect form, walk away feeling powerful — not sore for 4 days.",
+      rules:'<b>Deadlift:</b> RPE 6–7, <span class="gold">perfect form or it doesn\'t count</span>. Rest <b>2–3 min</b> between sets.',
+      exercises:[
+        {name:"Deadlift", spec:'3 × 5', wt:"75–95 lb", tag:"main", tagTxt:"Main lift", note:"Bar close, lats tight, stand tall. Reset every rep."},
+        {name:"Goblet Squat", spec:'2 × 6', wt:"35–45 lb", note:"Heavier goblet, fewer reps. Strong and smooth."},
+        {name:"Lat Pulldown", spec:'3 × 10', wt:"moderate stack — 10 clean reps you control"},
+        {name:"Seated Cable Row", spec:'2 × 10', wt:"moderate stack — 10 clean reps you control", note:"Chest tall, no rocking back."},
+        {name:"Hammer Curls", spec:'2 × 12', wt:"15–20 lb", note:"Elbows pinned. Let the biceps do the work."}
+      ]},
+    { id:"fri", dow:"Fri", num:"05", title:"Press + Mini Metcon", nick:"Fri-YAY Finish Line", plate:true,
+      sub:"Press day plus the one real metcon of the week — short, spicy, and done before it gets miserable.",
+      rules:'<b>Press:</b> RPE 6–7. For the EMOM: <span class="gold">rest the rest of every minute</span> — that rest is built in on purpose.',
+      exercises:[
+        {name:"Overhead Press", spec:'4 × 5', wt:"35–45 lb (or 15 lb DBs)", tag:"main", tagTxt:"Main lift", note:"Squeeze glutes, ribs down, press straight up."},
+        {name:"Assisted Pull-Ups", spec:'3 × 5', wt:"machine / band assist", note:"Full hang to chin over. Assist is smart, not cheating."},
+        {name:"DB Shoulder Press", spec:'2 × 10', wt:"15 lb each hand"},
+        {name:"Face Pulls", spec:'2 × 15', wt:"light stack", note:"Pull to forehead, elbows high. Shoulder insurance."},
+        {name:"EZ Bar Curl", spec:'2 × 10', wt:"30 lb to start"},
+        {name:"Mini Metcon — 8-Min EMOM", spec:'Odd min: 8 KB swings · Even min: 6 DB thrusters', wt:"KB 20–26 lb · DBs 10–15 lb each hand", tag:"fin", tagTxt:"Finisher · 8 min", sets:1, note:"Work, then REST the remainder of the minute. Gassed? Drop reps or stop — scaling is the workout working."}
+      ]},
+    { id:"sat", dow:"Sat", num:"06", title:"Fun Pump + Glutes", nick:"Optional, But Make It Cute", plate:true, optionalDay:true,
+      sub:"Bonus day. Only if you feel like it — skipping Saturday changes nothing about your progress.",
+      rules:'<b>Zero pressure.</b> This day is dessert, not dinner. <span class="gold">Optional means optional.</span>',
+      exercises:[
+        {name:"Hip Thrust", spec:'3 × 8', wt:"45–65 lb", note:"Pause and squeeze at the top for a full second."},
+        {name:"Walking Lunges", spec:'2 rounds', wt:"bodyweight or 15 lb DBs", sets:2},
+        {name:"Cable Kickbacks", spec:'2 × 12', wt:"light stack", note:"Slow kick, no swinging from the low back."},
+        {name:"Abductor Machine", spec:'2 × 15', wt:"light–moderate stack"},
+        {name:"Core Circuit — Plank / Bird Dog / Dead Bug", spec:'2 rounds', wt:"bodyweight", sets:2, note:"Move station to station, rest as needed."}
+      ]},
+    { id:"sun", dow:"Sun", num:"07", title:"Rest Day", nick:"Professional Recliner", plate:false, rest:true,
+      sub:"Full rest. No workout, no guilt, no “making up” anything.",
+      rules:'', exercises:[] }
+  ];
+  var DAYMAP = {}; DAYS.forEach(function(d){ DAYMAP[d.id]=d; });
+
+  var SUPPS = ["Protein shake","Creatine — 5 g","Fish oil","Vitamin D","Electrolytes"];
+  var CHECKIN = ["Waist smaller / measurements down?","Clothes fitting better?","Getting stronger (weights or reps up)?","More energy day to day?"];
+  var SHOP = [
+    {h:"Protein", items:["Rotisserie chicken","Grilled chicken strips","Salmon","Ground turkey","Eggs","Greek yogurt","Fairlife shakes"]},
+    {h:"Carbs", items:["Microwave jasmine rice","Sweet potatoes","Sourdough","Dave's Killer Bread","Bananas","Dates"]},
+    {h:"Veggies", items:["Frozen broccoli","Green beans","Spinach","Salad kits","Cucumbers","Peppers","Avocados"]},
+    {h:"Healthy Fats", items:["Kerrygold butter","Olive oil","Natural peanut butter","Mixed nuts"]}
+  ];
+
+  /* ---------------- HELPERS ---------------- */
+  function setsOf(ex){
+    if(ex.sets) return ex.sets;
+    var m = /(\d+)\s*×/.exec(ex.spec);
+    return m ? parseInt(m[1],10) : 1;
+  }
+  function setKey(dayId, exIdx, s){ return dayId+"-"+exIdx+"-"+s; }
+  function exDone(day, exIdx){
+    var ex = day.exercises[exIdx], n = setsOf(ex);
+    for(var s=0;s<n;s++){ if(!state.sets[setKey(day.id,exIdx,s)]) return false; }
+    return n>0;
+  }
+  function dayDone(day){
+    if(day.rest) return false;
+    for(var i=0;i<day.exercises.length;i++){
+      if(day.exercises[i].optional) continue;
+      if(!exDone(day,i)) return false;
+    }
+    return day.exercises.length>0;
+  }
+  function dayProgress(day){
+    var total=0, done=0;
+    day.exercises.forEach(function(ex,i){
+      if(ex.optional) return;
+      var n=setsOf(ex); total+=n;
+      for(var s=0;s<n;s++) if(state.sets[setKey(day.id,i,s)]) done++;
+    });
+    return {done:done, total:total, pct: total? Math.round(done/total*100):0};
+  }
+  function esc(s){ return s.replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+
+  /* ---------------- PLATE LOADER ---------------- */
+  var PLATE_MSGS = ["Bar's empty. Let's fix that.","One plate on. We're moving.","Two plates. Momentum is real.","Three plates! Over halfway there.","Four plates. One to go — finish the week.","FULLY LOADED. That's a whole week. Unreal."];
+  function renderPlates(){
+    var plateDays = DAYS.filter(function(d){return d.plate;});
+    var loaded = plateDays.filter(function(d){return dayDone(d);}).length;
+    plateDays.forEach(function(d){
+      var el = document.querySelector('[data-plate="'+d.id+'"]');
+      if(el) el.classList.toggle("on", dayDone(d));
+    });
+    var pct = Math.round(loaded/plateDays.length*100);
+    document.getElementById("weekPct").textContent = pct + "%";
+    document.getElementById("plateCount").textContent = loaded + " of " + plateDays.length;
+    document.getElementById("plateMsg").textContent = PLATE_MSGS[loaded];
+    return loaded === plateDays.length;
+  }
+
+  /* ---------------- CELEBRATION ---------------- */
+  var cel = document.getElementById("celebrate");
+  function celebrate(title, msg, big){
+    document.getElementById("celTitle").textContent = title;
+    document.getElementById("celMsg").textContent = msg;
+    var conf = document.getElementById("confetti");
+    conf.innerHTML = "";
+    if(big || true){
+      var colors = ["#ef476f","#ffd166","#06d6a0","#2a9fd8","#ff5d8f","#ff8c42","#ffffff"];
+      var n = big ? 42 : 22;
+      for(var i=0;i<n;i++){
+        var p = document.createElement("i");
+        p.style.left = Math.random()*100 + "%";
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = (1.4 + Math.random()*1.4) + "s";
+        p.style.animationDelay = (Math.random()*0.5) + "s";
+        p.style.transform = "rotate(" + (Math.random()*180) + "deg)";
+        conf.appendChild(p);
+      }
+    }
+    cel.classList.add("show");
+  }
+  document.getElementById("celClose").addEventListener("click", function(){ cel.classList.remove("show"); });
+  cel.addEventListener("click", function(e){ if(e.target===cel) cel.classList.remove("show"); });
+
+  /* ---------------- TODAY VIEW ---------------- */
+  var todayId = DAYS[(new Date().getDay()+6)%7].id; // Mon=0
+  var selectedId = todayId;
+
+  function renderPicker(){
+    var pk = document.getElementById("dayPicker");
+    pk.innerHTML = "";
+    DAYS.forEach(function(d){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "day-chip" + (d.id===selectedId ? " active":"") + (dayDone(d) ? " done":"");
+      b.setAttribute("role","tab");
+      b.innerHTML = '<span class="dow">'+d.dow+'</span><span class="dsub">'+
+        (d.rest ? "Rest" : d.optionalDay ? "Optional" : d.id==="wed" ? "Recovery" : "Training") +
+        '</span><span class="dot"></span>';
+      b.addEventListener("click", function(){ selectedId = d.id; renderToday(); });
+      pk.appendChild(b);
+    });
+  }
+
+  function renderToday(){
+    renderPicker();
+    var day = DAYMAP[selectedId];
+    var mount = document.getElementById("todayMount");
+    var html = "";
+    html += '<div class="day-card" data-dayid="'+day.id+'">';
+    html += '<div class="day-head"><div class="day-badge"><span class="n">'+day.num+'</span><span class="u">'+day.dow.toUpperCase()+'</span></div>';
+    html += '<div><h2 class="day-title">'+esc(day.title)+'</h2><div class="day-nick">'+esc(day.nick)+'</div><div class="day-sub">'+esc(day.sub)+'</div></div></div>';
+
+    if(day.rest){
+      html += '<div class="rest-card"><div class="big">Recharge Mode: ON</div><p>Eat well, hydrate, sleep. Growth happens today — the gym just sends the request. Back at it tomorrow, stronger.</p></div>';
+    } else {
+      var pr = dayProgress(day);
+      html += '<div class="day-progress"><div class="dp-track"><div class="dp-fill" style="width:'+pr.pct+'%"></div></div><div class="dp-txt"><b>'+pr.done+' of '+pr.total+' sets</b> checked off'+(pr.pct===100 ? ' — day complete!' : pr.done>0 ? ' — keep rolling.' : ' — tap a box after each set.')+'</div></div>';
+      if(day.rules) html += '<div class="rules">'+day.rules+'<br><span class="gold">+5 lb rule:</span> add weight only when every set was clean.</div>';
+      html += '<div class="ex-list">';
+      day.exercises.forEach(function(ex, i){
+        var n = setsOf(ex), done = exDone(day, i);
+        html += '<div class="ex'+(done?' done':'')+(ex.optional?' optional':'')+'" data-ex="'+i+'">';
+        if(ex.tag) html += '<span class="ex-tag '+(ex.tag==="main"?"tag-main":ex.tag==="fin"?"tag-fin":"tag-opt")+'">'+esc(ex.tagTxt)+'</span>';
+        html += '<div class="ex-top"><div class="ex-num">'+(i+1)+'</div><div class="ex-main">';
+        html += '<span class="ex-name">'+esc(ex.name)+'</span>';
+        html += '<div class="ex-spec">'+esc(ex.spec)+(ex.wt ? ' · <span class="wt">'+esc(ex.wt)+'</span>' : '')+'</div>';
+        if(ex.note) html += '<div class="ex-note">'+esc(ex.note)+'</div>';
+        html += '</div></div>';
+        html += '<div class="sets" role="group" aria-label="Sets for '+esc(ex.name)+'">';
+        for(var s=0;s<n;s++){
+          var on = !!state.sets[setKey(day.id,i,s)];
+          html += '<button type="button" class="set-btn'+(on?' on':'')+'" data-day="'+day.id+'" data-ex="'+i+'" data-set="'+s+'" aria-pressed="'+on+'" aria-label="Set '+(s+1)+' of '+esc(ex.name)+'"><span class="num">'+(s+1)+'</span><span class="chk">✓</span></button>';
+        }
+        html += '</div></div>';
+      });
+      html += '</div>';
+      html += '<div class="day-done-banner'+(dayDone(day)?' show':'')+'"><div class="big">'+(day.optionalDay ? "Bonus Day Banked!" : "Day Done. Plate Loaded.")+'</div><p>'+(day.plate ? "That plate on the bar up top? That's you. See you next session." : "Recovery day complete — this is the fat-loss secret weapon nobody posts about.")+'</p></div>';
+    }
+    html += '</div>';
+    mount.innerHTML = html;
+
+    mount.querySelectorAll(".set-btn").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        var d = btn.getAttribute("data-day"), ei = +btn.getAttribute("data-ex"), si = +btn.getAttribute("data-set");
+        var k = setKey(d, ei, si);
+        var dayObj = DAYMAP[d];
+        var wasDayDone = dayDone(dayObj);
+        if(state.sets[k]){ delete state.sets[k]; } else { state.sets[k] = 1; }
+        save();
+        renderToday();
+        var nowDayDone = dayDone(dayObj);
+        var allLoaded = renderPlates();
+        renderWeek();
+        if(nowDayDone && !wasDayDone){
+          if(allLoaded && !state.celebratedWeek){
+            state.celebratedWeek = true; save();
+            celebrate("BAR FULLY LOADED!", "Every plate is on — you just completed a full week of SAN LEVEL UP. This is exactly how it gets done: light, clean, consistent. Next week, same bar, maybe +5 lb where it was easy.", true);
+          } else {
+            celebrate(dayObj.optionalDay ? "Bonus Day Done!" : "Day Done!", dayObj.title + " — every set checked off. " + (dayObj.plate ? "Plate loaded on the bar up top." : "Recovery banked.") + " Rest up, eat your protein, and let it work.", false);
+          }
+        }
+        if(!allLoaded) { /* week reset celebration flag handled on reset */ }
+      });
+    });
+  }
+
+  /* ---------------- WEEK VIEW ---------------- */
+  function renderWeek(){
+    var list = document.getElementById("weekList");
+    var html = "";
+    DAYS.forEach(function(d){
+      var done = dayDone(d);
+      var status = d.rest ? "Rest" : done ? "Done ✓" : d.optionalDay ? "Optional" : d.id==="wed" ? "Walk + stretch" : "Planned";
+      html += '<button type="button" data-day="'+d.id+'" class="week-row'+(done?' done':'')+'" data-goto="'+d.id+'"><span class="wb">'+d.dow.toUpperCase()+'</span><span class="wt2"><span class="a">'+esc(d.title)+'</span><br><span class="b">'+esc(d.nick)+'</span></span><span class="st">'+status+'</span></button>';
+    });
+    list.innerHTML = html;
+    list.querySelectorAll("[data-goto]").forEach(function(b){
+      b.addEventListener("click", function(){
+        selectedId = b.getAttribute("data-goto");
+        switchView("today");
+        renderToday();
+        window.scrollTo({top:0, behavior:"smooth"});
+      });
+    });
+  }
+
+  /* ---------------- FUEL: WATER + SUPPS ---------------- */
+  function renderWater(){
+    var g = document.getElementById("waterGrid");
+    g.innerHTML = "";
+    for(var i=0;i<5;i++){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "water-btn" + (state.water > i ? " on":"");
+      b.textContent = "20 oz";
+      b.setAttribute("aria-pressed", state.water > i ? "true":"false");
+      (function(idx){ b.addEventListener("click", function(){
+        state.water = (state.water === idx+1) ? idx : idx+1;
+        save(); renderWater();
+      }); })(i);
+      g.appendChild(b);
+    }
+    document.getElementById("waterTxt").textContent = (state.water*20) + " / 100 oz";
+    document.getElementById("waterMsg").textContent =
+      state.water===0 ? "— let's get the first one down." :
+      state.water<3 ? "— nice, keep sipping." :
+      state.water<5 ? "— almost there, one or two more." : "— goal smashed. Hydrated and dangerous.";
+  }
+  function renderChecklist(mountId, items, store, prefix){
+    var m = document.getElementById(mountId);
+    m.innerHTML = "";
+    items.forEach(function(item, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      var on = !!store[prefix+i];
+      b.className = "check-row" + (on ? " on":"");
+      b.setAttribute("aria-pressed", on ? "true":"false");
+      b.innerHTML = '<span class="box">✓</span><span class="lbl">'+esc(item)+'</span>';
+      b.addEventListener("click", function(){
+        if(store[prefix+i]) delete store[prefix+i]; else store[prefix+i]=1;
+        save(); renderChecklist(mountId, items, store, prefix);
+        if(mountId==="checkinList") renderCheckinMsg();
+      });
+      m.appendChild(b);
+    });
+  }
+  function renderCheckinMsg(){
+    var yes = CHECKIN.filter(function(_,i){ return state.checkin["c"+i]; }).length;
+    var el = document.getElementById("checkinMsg");
+    el.textContent = yes===0 ? "Answer honestly — 3 or 4 yeses means the plan is working. Keep going." :
+      yes<3 ? yes + " of 4 yeses — progress is brewing. Give it another two weeks of consistency." :
+      yes + " of 4 yeses — the plan is WORKING. Stay the course, add 5 lb where it felt easy.";
+  }
+
+  /* ---------------- SHOP ---------------- */
+  function renderShop(){
+    var m = document.getElementById("shopMount");
+    m.innerHTML = "";
+    SHOP.forEach(function(group, gi){
+      var card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = "<h3>"+esc(group.h)+"</h3>";
+      var inner = document.createElement("div");
+      card.appendChild(inner);
+      m.appendChild(card);
+      group.items.forEach(function(item, ii){
+        var b = document.createElement("button");
+        b.type = "button";
+        var key = "g"+gi+"i"+ii;
+        var on = !!state.shop[key];
+        b.className = "check-row" + (on ? " on":"");
+        b.setAttribute("aria-pressed", on ? "true":"false");
+        b.innerHTML = '<span class="box">✓</span><span class="lbl">'+esc(item)+'</span>';
+        b.addEventListener("click", function(){
+          if(state.shop[key]) delete state.shop[key]; else state.shop[key]=1;
+          save(); renderShop();
+        });
+        inner.appendChild(b);
+      });
+    });
+  }
+
+  /* ---------------- NAV ---------------- */
+  function switchView(name){
+    document.querySelectorAll(".view").forEach(function(v){ v.classList.remove("active"); });
+    document.getElementById("view-"+name).classList.add("active");
+    document.querySelectorAll(".nav-btn").forEach(function(b){ b.classList.toggle("active", b.getAttribute("data-nav")===name); });
+  }
+  document.querySelectorAll(".nav-btn").forEach(function(b){
+    b.addEventListener("click", function(){ switchView(b.getAttribute("data-nav")); window.scrollTo({top:0, behavior:"smooth"}); });
+  });
+
+  /* ---------------- RESETS ---------------- */
+  document.getElementById("resetWeekBtn").addEventListener("click", function(){
+    state.sets = {}; state.water = 0; state.celebratedWeek = false;
+    save(); renderToday(); renderPlates(); renderWeek(); renderWater();
+    switchView("today");
+  });
+  document.getElementById("resetShopBtn").addEventListener("click", function(){
+    state.shop = {}; save(); renderShop();
+  });
+
+  /* ---------------- INIT ---------------- */
+  renderToday();
+  renderPlates();
+  renderWeek();
+  renderWater();
+  renderChecklist("suppList", SUPPS, state.supps, "s");
+  renderChecklist("checkinList", CHECKIN, state.checkin, "c");
+  renderCheckinMsg();
+  renderShop();
+})();
+</script>
+</body>
+</html>
